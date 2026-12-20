@@ -56,7 +56,9 @@ function fontCss(body) {
   for (const [k, fam] of Object.entries(STYLE)) {
     if (!body.includes(`class="${k}"`)) continue;
     const italic = fam === "fraunces";
-    css += `@font-face{font-family:"fz-${k}";${italic ? "font-style:italic;" : ""}src:url(data:font/woff2;base64,${font64(k)}) format("woff2")}`;
+    // graisse en plage : l'instance statique sert telle quelle, sans faux gras du navigateur
+    // (Safari élargit le texte en le synthétisant, et il déborde alors des mesures)
+    css += `@font-face{font-family:"fz-${k}";font-weight:1 1000;${italic ? "font-style:italic;" : ""}src:url(data:font/woff2;base64,${font64(k)}) format("woff2")}`;
     css += `.${k}{font-family:"fz-${k}",${italic ? "Georgia,serif;font-style:italic;font-weight:600" : '"Arial Black",Arial,sans-serif;font-weight:800'}}`;
   }
   return css;
