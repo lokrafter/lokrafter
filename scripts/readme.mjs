@@ -83,8 +83,9 @@ const arrow = (x, y, s, color) => // flèche dessinée (absente des fontes)
 
 // ---------------------------------------------------------------- affiche
 function affiche(shadow) {
-  const hiW = measure("tiennent", "display", 66, -2);
-  const after = 40 + hiW + 22;
+  // accroche sur trois lignes, toutes en noir ; la dernière est surlignée en jaune
+  const [L1, L2, HI] = ["De l’idée", "au produit", "en ligne."];
+  const hiW = measure(HI, "display", 66, -2);
   const sticker = (cx, cy, rot, text, fill) => `<g transform="rotate(${rot} ${cx} ${cy})">
   <rect x="${cx - 105}" y="${cy - 21}" width="226" height="58" fill="${C.ink}"/>
   <rect x="${cx - 113}" y="${cy - 29}" width="226" height="58" fill="${fill}" stroke="${C.ink}" stroke-width="3"/>
@@ -96,16 +97,15 @@ ${fz(40, 30, 38, C.ink)}
 <text x="90" y="58" class="semi" font-size="21" fill="${C.ink}">${LOGIN}</text>
 <text x="946" y="58" class="serif" font-size="19" fill="${C.redStrong}" text-anchor="end">Forgenza · Lyon</text>
 <line x1="40" y1="86" x2="946" y2="86" stroke="${C.hairline}" stroke-width="1.5"/>
-<text x="40" y="168" class="display" font-size="66" letter-spacing="-2" fill="${C.ink}">Je bâtis des</text>
-<text x="40" y="244" class="serifd" font-size="66" fill="${C.red}">logiciels qui</text>
+<text x="40" y="168" class="display" font-size="66" letter-spacing="-2" fill="${C.ink}">${L1}</text>
+<text x="40" y="244" class="display" font-size="66" letter-spacing="-2" fill="${C.ink}">${L2}</text>
 <rect x="30" y="272" width="${r1(hiW + 20)}" height="58" rx="6" fill="${C.yellow}" transform="rotate(-1.2 ${r1(40 + hiW / 2)} 301)"/>
-<text x="40" y="320" class="display" font-size="66" letter-spacing="-2" fill="${C.ink}">tiennent</text>
-<text x="${r1(after)}" y="320" class="display" font-size="66" letter-spacing="-2" fill="${C.ink}">debout.</text>
+<text x="40" y="320" class="display" font-size="66" letter-spacing="-2" fill="${C.ink}">${HI}</text>
 <text x="40" y="394" class="body" font-size="20" fill="${C.ink70}">Loris, architecte logiciel &amp; développeur full-stack, fondateur de Forgenza</text>
 ${sticker(821, 155, -4, "C# · .NET", C.paper)}
 ${sticker(831, 233, 3, "Symfony · PHP", C.red)}
 ${sticker(817, 311, -2, "Angular · Vue 3", C.paper)}`;
-  return svg(1000, 452, "Loris. Je bâtis des logiciels qui tiennent debout. Architecte logiciel et développeur full-stack, fondateur de Forgenza.", body);
+  return svg(1000, 452, "Loris. De l’idée au produit en ligne. Architecte logiciel et développeur full-stack, fondateur de Forgenza.", body);
 }
 
 // ---------------------------------------------------------------- contributions

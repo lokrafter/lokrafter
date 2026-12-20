@@ -6,7 +6,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/affiche-sombre.svg">
     <img src="assets/affiche-clair.svg" width="100%"
-         alt="Loris. Je bâtis des logiciels qui tiennent debout. Architecte logiciel et développeur full-stack, fondateur de Forgenza.">
+         alt="Loris. De l’idée au produit en ligne. Architecte logiciel et développeur full-stack, fondateur de Forgenza.">
   </picture>
 </a>
 
