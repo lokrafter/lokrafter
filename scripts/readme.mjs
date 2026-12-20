@@ -288,6 +288,13 @@ function plaque(p, shadow) {
   if (p.icone === "de") icon = [[42, 42], [90, 42], [66, 68], [42, 94], [90, 94]].map(([x, y]) => `<circle cx="${x - 2}" cy="${y}" r="7" fill="${ink}"/>`).join("");
   else if (p.icone === "fz") icon = fz(36, 40, 56, ink);
   else if (p.icone === "datapi") icon = `<rect x="36" y="74" width="14" height="22" fill="${ink}"/><rect x="57" y="58" width="14" height="38" fill="${ink}"/><rect x="78" y="40" width="14" height="56" fill="${ink}"/><rect x="36.5" y="55.5" width="14" height="14" fill="${ink}"/><rect x="33.5" y="52.5" width="14" height="14" fill="${off ? C.surface2 : C.paper}" stroke="${ink}" stroke-width="2.4"/><rect x="32" y="96" width="64" height="3" fill="${ink}"/>`;
+  else if (p.icone === "globe") {
+    // globe à ombre portée dure, méridiens, et un point « en direct »
+    const paper = off ? C.surface2 : C.paper;
+    icon = `<circle cx="67" cy="71" r="27" fill="${ink}"/><circle cx="63" cy="67" r="27" fill="${paper}" stroke="${ink}" stroke-width="3"/>`
+      + `<g fill="none" stroke="${ink}" stroke-width="2.4"><ellipse cx="63" cy="67" rx="11" ry="27"/><line x1="36" y1="67" x2="90" y2="67"/><path d="M40 53h46M40 81h46"/></g>`
+      + `<circle cx="86" cy="45" r="7" fill="${off ? C.surface2 : C.yellow}" stroke="${ink}" stroke-width="2.4"/>`;
+  }
   else icon = `<text x="64" y="85" class="title" font-size="46" text-anchor="middle" fill="${ink}">${esc((p.icone || "?").slice(0, 2))}</text>`;
   let cta = "";
   if (!off && p.cta) {

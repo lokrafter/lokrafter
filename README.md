@@ -18,6 +18,7 @@
   <a href="https://datapi.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/plaques/datapi-sombre.svg"><img src="assets/plaques/datapi-clair.svg" width="49%" alt="Datapi : On affiche. Si le visiteur est curieux, il agit. Jouer."></picture></a>
 </p>
 <p>
+  <a href="https://cesna.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/plaques/cesna-sombre.svg"><img src="assets/plaques/cesna-clair.svg" width="49%" alt="Cesna : La Terre, en direct. Regarder."></picture></a>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/plaques/bientot-sombre.svg"><img src="assets/plaques/bientot-clair.svg" width="49%" alt="Prochaine sortie : Une nouvelle plaque arrive ici."></picture>
 </p>
 <!-- PLAQUES:FIN -->
@@ -25,7 +26,7 @@
 <br>
 
 <!-- PARTITION:DEBUT · redessinée chaque nuit par .github/workflows/readme.yml -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/partition-sombre.svg"><img src="assets/partition-clair.svg" width="100%" alt="Partition des contributions de lokrafter sur 12 mois. 8 763 contributions depuis mars 2024, plus longue série de 181 jours."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/partition-sombre.svg"><img src="assets/partition-clair.svg" width="100%" alt="Partition des contributions de lokrafter sur 12 mois. 8 764 contributions depuis mars 2024, plus longue série de 181 jours."></picture>
 <!-- PARTITION:FIN -->
 
 <br>

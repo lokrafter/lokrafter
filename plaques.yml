@@ -8,7 +8,7 @@
 #   statut    en-ligne | beta | bientot
 #   cta       texte du bouton (ignoré pour « bientot »)
 #   url       lien de la plaque ; vide = plaque sans lien
-#   icone     de | fz | datapi | une lettre (ex. « M »)
+#   icone     de | fz | datapi | globe | une lettre (ex. « M »)
 
 - id: fz-games
   nom: FZ Games
@@ -25,6 +25,14 @@
   cta: Jouer
   url: https://datapi.fr
   icone: datapi
+
+- id: cesna
+  nom: Cesna
+  accroche: La Terre, en direct.
+  statut: en-ligne
+  cta: Regarder
+  url: https://cesna.fr
+  icone: globe
 
 - id: bientot
   nom: Prochaine sortie
