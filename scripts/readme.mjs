@@ -163,12 +163,6 @@ function stats(days) {
   const first = dates.find((d) => days.get(d).n > 0) ?? today;
   let total = 0;
   for (const d of dates) if (d >= first) total += days.get(d).n;
-  // série en cours : une journée vide aujourd'hui ne la casse pas encore
-  let t = utc(today);
-  if (!(days.get(today)?.n > 0)) t -= DAY;
-  let cur = 0, curEnd = iso(t);
-  while (days.get(iso(t))?.n > 0) { cur++; t -= DAY; }
-  const curStart = iso(t + DAY);
   // plus longue série
   let best = { len: 0 }, run = 0, start = null, prev = null;
   for (const d of dates) {
@@ -182,7 +176,7 @@ function stats(days) {
   const yearAgo = iso(utc(today) - 365 * DAY);
   let year = 0;
   for (const d of dates) if (d > yearAgo) year += days.get(d).n;
-  return { today, first, total, cur, curStart, curEnd, best, year };
+  return { today, first, total, best, year };
 }
 
 const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
@@ -229,20 +223,7 @@ function partition(days, s, shadow) {
   const jrs = ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"].map((j, i) => `<text x="44" y="${y0 + i * dy + 4}">${j}</text>`).join("");
   const legend = [1, 2, 3, 4].map((L, i) => `<rect x="${92 + i * 20}" y="414" width="${WID[L]}" height="7" fill="${COL[L]}"${L === 4 ? ` stroke="${C.ink}" stroke-width="1.5"` : ""}/>`).join("");
 
-  // accolade sous la série en cours
-  let bracket = "";
-  if (s.cur > 0) {
-    const col = (d) => Math.floor((utc(d) - start) / DAY / 7); // colonne (semaine) d'une date
-    const bs = Math.max(x0, x0 + col(s.curStart) * ww + 2), be = Math.min(x1, x0 + (col(s.curEnd) + 1) * ww - 2);
-    const lab = `série en cours · ${s.cur} j`;
-    const labW = measure(lab, "serif", 13.5);
-    const text = bs - 8 - labW > 120
-      ? `<text x="${r1(bs - 8)}" y="393" class="serif" font-size="13.5" fill="${C.redStrong}" text-anchor="end">${lab}</text>`
-      : `<rect x="${r1((bs + be) / 2 - labW / 2 - 6)}" y="380" width="${r1(labW + 12)}" height="17" fill="${C.bg}"/><text x="${r1((bs + be) / 2)}" y="393" class="serif" font-size="13.5" fill="${C.redStrong}" text-anchor="middle">${lab}</text>`;
-    bracket = `<g stroke="${C.redStrong}" stroke-width="2"><line x1="${r1(bs)}" y1="388" x2="${r1(be)}" y2="388"/><line x1="${r1(bs)}" y1="382" x2="${r1(bs)}" y2="394"/><line x1="${r1(be)}" y1="382" x2="${r1(be)}" y2="394"/></g>${text}`;
-  }
-
-  const curTxt = String(s.cur), curW = measure(curTxt, "display", 54, -1.5);
+  const bestTxt = String(s.best.len), bestW = measure(bestTxt, "display", 54, -1.5);
   const bestLab = `${jours(s.best.len)}, plus longue série · ${periode(s.best.start, s.best.end)}`;
   const firstLab = `contributions depuis ${moisAn(s.first)}`;
   const css = `.pn{animation:pop ${D}s linear infinite}@keyframes pop{0%{transform:translateY(0)}1.2%{transform:translateY(-7px)}6%,100%{transform:translateY(0)}}
@@ -254,28 +235,25 @@ function partition(days, s, shadow) {
 <text x="44" y="52" class="serif" font-size="19" fill="${C.redStrong}">Partition des 12 derniers mois</text>
 <text x="946" y="52" class="body" font-size="14" fill="${C.ink45}" text-anchor="end">${DEMO ? "données d'exemple" : `${LOGIN} · redessinée chaque nuit`}</text>
 <line x1="44" y1="72" x2="946" y2="72" stroke="${C.hairline}" stroke-width="1.5"/>
-<g stroke="${C.hairline}" stroke-width="1.5"><line x1="336" y1="96" x2="336" y2="172"/><line x1="652" y1="96" x2="652" y2="172"/></g>
+<line x1="495" y1="96" x2="495" y2="172" stroke="${C.hairline}" stroke-width="1.5"/>
 <text x="44" y="140" class="display" font-size="54" letter-spacing="-1.5" fill="${C.ink}">${fmt(s.total)}</text>
 <text x="44" y="166" class="serif" font-size="${fit(firstLab, "serif", 15, 280)}" fill="${C.redStrong}">${firstLab}</text>
-<rect x="360" y="96" width="${r1(curW + 20)}" height="50" rx="6" fill="${C.yellow}" transform="rotate(-1.2 ${r1(370 + curW / 2)} 121)"/>
-<text x="370" y="140" class="display" font-size="54" letter-spacing="-1.5" fill="${C.ink}">${curTxt}</text>
-<text x="362" y="166" class="serif" font-size="15" fill="${C.redStrong}">${jours(s.cur)} de série en cours</text>
-<text x="676" y="140" class="display" font-size="54" letter-spacing="-1.5" fill="${C.ink}">${s.best.len}</text>
-<text x="676" y="166" class="serif" font-size="${fit(bestLab, "serif", 15, 270)}" fill="${C.redStrong}">${bestLab}</text>
+<rect x="509" y="96" width="${r1(bestW + 20)}" height="50" rx="6" fill="${C.yellow}" transform="rotate(-1.2 ${r1(519 + bestW / 2)} 121)"/>
+<text x="519" y="140" class="display" font-size="54" letter-spacing="-1.5" fill="${C.ink}">${bestTxt}</text>
+<text x="521" y="166" class="serif" font-size="${fit(bestLab, "serif", 15, 420)}" fill="${C.redStrong}">${bestLab}</text>
 <line x1="44" y1="196" x2="946" y2="196" stroke="${C.hairline}" stroke-width="1.5"/>
 <g class="serif" font-size="13" fill="${C.redStrong}">${months}</g>
 <g class="serif" font-size="12.5" fill="${C.ink45}">${jrs}</g>
 <g stroke="${C.hairline}" stroke-width="1.2">${bars}</g>
 <g stroke="${C.staff}" stroke-width="1.2">${staves}</g>
 <g>${notes}</g>
-${bracket}
 <text x="44" y="421" class="serif" font-size="12.5" fill="${C.ink45}">moins</text>${legend}<text x="176" y="421" class="serif" font-size="12.5" fill="${C.ink45}">plus</text>
 <text x="946" y="422" class="semi" font-size="15" fill="${C.ink}" text-anchor="end">${fmt(s.year)} contributions sur 12 mois</text>
 <g class="baton"><path d="M${x0 - 6} 236 L${x0 + 6} 236 L${x0} 244 Z" fill="${C.red}"/><line x1="${x0}" y1="240" x2="${x0}" y2="378" stroke="${C.red}" stroke-width="3"/></g>`;
   return svg(1000, 452, partitionAlt(s), body, css);
 }
 const partitionAlt = (s) =>
-  `Partition des contributions de ${LOGIN} sur 12 mois. ${fmt(s.total)} contributions depuis ${moisAn(s.first)}, série en cours de ${s.cur} ${jours(s.cur)}, plus longue série de ${s.best.len} ${jours(s.best.len)}.`;
+  `Partition des contributions de ${LOGIN} sur 12 mois. ${fmt(s.total)} contributions depuis ${moisAn(s.first)}, plus longue série de ${s.best.len} ${jours(s.best.len)}.`;
 
 // ---------------------------------------------------------------- plaques
 function parsePlaques(text) {
@@ -313,23 +291,23 @@ function plaque(p, shadow) {
   if (!off && p.cta) {
     const tw = measure(p.cta, "label", 14.5);
     const cw = r1(tw + 46);
-    cta = `<rect x="${r1(412 - cw)}" y="102" width="${cw}" height="30" fill="${C.ink}"/>
-<text x="${r1(412 - cw + 14)}" y="122" class="label" font-size="14.5" fill="${C.bg}">${esc(p.cta)}</text>${arrow(r1(412 - cw + 20 + tw), 117, 14, C.bg)}`;
+    cta = `<rect x="${r1(412 - cw)}" y="116" width="${cw}" height="30" fill="${C.ink}"/>
+<text x="${r1(412 - cw + 14)}" y="136" class="label" font-size="14.5" fill="${C.bg}">${esc(p.cta)}</text>${arrow(r1(412 - cw + 20 + tw), 131, 14, C.bg)}`;
   }
   const nameSize = fit(p.nom, "title", 28, 280, -0.6);
   const accSize = fit(p.accroche, "body", 15, 280);
   const body = `
-${off ? "" : `<rect x="10" y="10" width="430" height="138" fill="${shadow}"/>`}
-<rect x="2" y="2" width="428" height="136" fill="${off ? C.bg : C.paper}" stroke="${ink}" stroke-width="3"${off ? ' stroke-dasharray="8 6"' : ""}/>
-<rect x="22" y="26" width="84" height="84" fill="${tile}" stroke="${ink}" stroke-width="3"/>
-${icon}
-<text x="130" y="42" class="serif" font-size="14" fill="${off ? C.ink45 : C.redStrong}">Propulsé par Forgenza</text>
+${off ? "" : `<rect x="10" y="10" width="430" height="162" fill="${shadow}"/>`}
+<rect x="2" y="2" width="428" height="160" fill="${off ? C.bg : C.paper}" stroke="${ink}" stroke-width="3"${off ? ' stroke-dasharray="8 6"' : ""}/>
+<g transform="translate(0 14)"><rect x="22" y="26" width="84" height="84" fill="${tile}" stroke="${ink}" stroke-width="3"/>
+${icon}</g>
+<text x="130" y="44" class="serif" font-size="14" fill="${off ? C.ink45 : C.redStrong}">Propulsé par Forgenza</text>
 <rect x="${r1(412 - bw)}" y="18" width="${bw}" height="22" fill="${badgeFill}" stroke="${badgeStroke}" stroke-width="2"/>
 <text x="${r1(412 - bw / 2)}" y="33.5" class="label" font-size="11" letter-spacing="1.2" text-anchor="middle" fill="${ink}">${label}</text>
-<text x="130" y="74" class="title" font-size="${nameSize}" letter-spacing="-0.6" fill="${ink}">${esc(p.nom)}</text>
-<text x="130" y="97" class="body" font-size="${accSize}" fill="${off ? C.ink45 : C.ink70}">${esc(p.accroche)}</text>
+<text x="130" y="75" class="title" font-size="${nameSize}" letter-spacing="-0.6" fill="${ink}">${esc(p.nom)}</text>
+<text x="130" y="99" class="body" font-size="${accSize}" fill="${off ? C.ink45 : C.ink70}">${esc(p.accroche)}</text>
 ${cta}`;
-  return svg(440, 148, `${p.nom} : ${p.accroche}`, body);
+  return svg(440, 172, `${p.nom} : ${p.accroche}`, body);
 }
 
 // ---------------------------------------------------------------- boutons
@@ -363,7 +341,7 @@ function plaquesBlock(list) {
   const rows = [];
   for (let i = 0; i < list.length; i += 2) {
     const cells = list.slice(i, i + 2).map((p) => {
-      const alt = `${p.nom} : ${p.accroche}.${p.statut !== "bientot" && p.cta ? ` ${p.cta}.` : ""}`;
+      const alt = `${p.nom} : ${p.accroche.replace(/[.!?…]$/, "")}.${p.statut !== "bientot" && p.cta ? ` ${p.cta}.` : ""}`;
       const pic = picture(`assets/plaques/${p.id}`, alt, 'width="49%"');
       return p.url && p.statut !== "bientot" ? `  <a href="${esc(p.url)}">${pic}</a>` : `  ${pic}`;
     });
@@ -397,4 +375,4 @@ md = replaceBlock(md, "PLAQUES", plaquesBlock(list));
 md = replaceBlock(md, "PARTITION", picture("assets/partition", partitionAlt(s), 'width="100%"'));
 writeFileSync(join(ROOT, "README.md"), md);
 
-console.log(`OK · ${fmt(s.total)} contributions, série ${s.cur} j, record ${s.best.len} j, ${fmt(s.year)} sur 12 mois · ${list.length} plaque(s)${DEMO ? " · DÉMO" : ""}`);
+console.log(`OK · ${fmt(s.total)} contributions, record ${s.best.len} j, ${fmt(s.year)} sur 12 mois · ${list.length} plaque(s)${DEMO ? " · DÉMO" : ""}`);
