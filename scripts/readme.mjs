@@ -33,7 +33,7 @@ const METRICS = JSON.parse(readFileSync(join(ROOT, "scripts/fonts/metrics.json")
 // une instance statique par style (scripts/fonts/<style>.woff2) : chaque SVG n'embarque que celles qu'il utilise
 const STYLE = {
   display: "bricolage", title: "bricolage", label: "bricolage", semi: "bricolage", body: "bricolage",
-  serif: "fraunces", serifd: "fraunces",
+  serif: "fraunces",
 };
 const FONT_DATA = {};
 const font64 = (k) => (FONT_DATA[k] ??= readFileSync(join(ROOT, `scripts/fonts/${k}.woff2`)).toString("base64"));
