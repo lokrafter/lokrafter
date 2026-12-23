@@ -275,15 +275,10 @@ function parsePlaques(text) {
   return out;
 }
 
-const BADGE = { "en-ligne": "EN LIGNE", beta: "BÊTA", bientot: "BIENTÔT" };
 function plaque(p, shadow) {
   const off = p.statut === "bientot";
   const ink = off ? C.ink45 : C.ink;
   const tile = p.statut === "en-ligne" ? C.red : p.statut === "beta" ? C.yellow : C.surface2;
-  const label = BADGE[p.statut] ?? "";
-  const bw = r1(measure(label, "label", 11, 1.2) + 20);
-  const badgeFill = p.statut === "en-ligne" ? C.yellow : p.statut === "beta" ? C.paper : C.surface2;
-  const badgeStroke = p.statut === "beta" ? C.red : ink;
   let icon;
   if (p.icone === "de") icon = [[42, 42], [90, 42], [66, 68], [42, 94], [90, 94]].map(([x, y]) => `<circle cx="${x - 2}" cy="${y}" r="7" fill="${ink}"/>`).join("");
   else if (p.icone === "fz") icon = fz(36, 40, 56, ink);
@@ -300,23 +295,20 @@ function plaque(p, shadow) {
   if (!off && p.cta) {
     const tw = measure(p.cta, "label", 14.5);
     const cw = r1(tw + 46);
-    cta = `<rect x="${r1(412 - cw)}" y="116" width="${cw}" height="30" fill="${C.ink}"/>
-<text x="${r1(412 - cw + 14)}" y="136" class="label" font-size="14.5" fill="${C.bg}">${esc(p.cta)}</text>${arrow(r1(412 - cw + 20 + tw), 131, 14, C.bg)}`;
+    cta = `<rect x="${r1(412 - cw)}" y="88" width="${cw}" height="30" fill="${C.ink}"/>
+<text x="${r1(412 - cw + 14)}" y="108" class="label" font-size="14.5" fill="${C.bg}">${esc(p.cta)}</text>${arrow(r1(412 - cw + 20 + tw), 103, 14, C.bg)}`;
   }
   const nameSize = fit(p.nom, "title", 28, 280, -0.6);
   const accSize = fit(p.accroche, "body", 15, 280);
   const body = `
-${off ? "" : `<rect x="10" y="10" width="430" height="162" fill="${shadow}"/>`}
-<rect x="2" y="2" width="428" height="160" fill="${off ? C.bg : C.paper}" stroke="${ink}" stroke-width="3"${off ? ' stroke-dasharray="8 6"' : ""}/>
-<g transform="translate(0 14)"><rect x="22" y="26" width="84" height="84" fill="${tile}" stroke="${ink}" stroke-width="3"/>
+${off ? "" : `<rect x="10" y="10" width="430" height="142" fill="${shadow}"/>`}
+<rect x="2" y="2" width="428" height="140" fill="${off ? C.bg : C.paper}" stroke="${ink}" stroke-width="3"${off ? ' stroke-dasharray="8 6"' : ""}/>
+<g transform="translate(0 4)"><rect x="22" y="26" width="84" height="84" fill="${tile}" stroke="${ink}" stroke-width="3"/>
 ${icon}</g>
-<text x="130" y="44" class="serif" font-size="14" fill="${off ? C.ink45 : C.redStrong}">Propulsé par Forgenza</text>
-<rect x="${r1(412 - bw)}" y="18" width="${bw}" height="22" fill="${badgeFill}" stroke="${badgeStroke}" stroke-width="2"/>
-<text x="${r1(412 - bw / 2)}" y="33.5" class="label" font-size="11" letter-spacing="1.2" text-anchor="middle" fill="${ink}">${label}</text>
-<text x="130" y="75" class="title" font-size="${nameSize}" letter-spacing="-0.6" fill="${ink}">${esc(p.nom)}</text>
-<text x="130" y="99" class="body" font-size="${accSize}" fill="${off ? C.ink45 : C.ink70}">${esc(p.accroche)}</text>
+<text x="130" y="47" class="title" font-size="${nameSize}" letter-spacing="-0.6" fill="${ink}">${esc(p.nom)}</text>
+<text x="130" y="71" class="body" font-size="${accSize}" fill="${off ? C.ink45 : C.ink70}">${esc(p.accroche)}</text>
 ${cta}`;
-  return svg(440, 172, `${p.nom} : ${p.accroche}`, body);
+  return svg(440, 152, `${p.nom} : ${p.accroche}`, body);
 }
 
 // ---------------------------------------------------------------- boutons
