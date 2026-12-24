@@ -83,29 +83,30 @@ const arrow = (x, y, s, color) => // flèche dessinée (absente des fontes)
 
 // ---------------------------------------------------------------- affiche
 function affiche(shadow) {
-  // accroche sur trois lignes, toutes en noir ; la dernière est surlignée en jaune
-  const [L1, L2, HI] = ["De l’idée", "au produit", "en ligne."];
-  const hiW = measure(HI, "display", 66, -2);
+  // accroche sur deux lignes, toutes en noir ; la seconde est surlignée en jaune
+  const [L1, HI] = ["De l’idée au produit", "en ligne."];
+  const SZ = 78, TR = -2.4; // corps et approche de l'accroche
+  const hiW = measure(HI, "display", SZ, TR);
+  const H = 414; // hauteur de l'affiche, ombre comprise
   const sticker = (cx, cy, rot, text, fill) => `<g transform="rotate(${rot} ${cx} ${cy})">
   <rect x="${cx - 105}" y="${cy - 21}" width="226" height="58" fill="${C.ink}"/>
   <rect x="${cx - 113}" y="${cy - 29}" width="226" height="58" fill="${fill}" stroke="${C.ink}" stroke-width="3"/>
   <text x="${cx}" y="${cy + 9}" class="title" font-size="24" text-anchor="middle" fill="${C.ink}">${esc(text)}</text></g>`;
   const body = `
-<rect x="12" y="12" width="988" height="440" fill="${shadow}"/>
-<rect x="2" y="2" width="986" height="438" fill="${C.bg}" stroke="${C.ink}" stroke-width="4"/>
+<rect x="12" y="12" width="988" height="${H - 12}" fill="${shadow}"/>
+<rect x="2" y="2" width="986" height="${H - 14}" fill="${C.bg}" stroke="${C.ink}" stroke-width="4"/>
 ${fz(40, 30, 38, C.ink)}
 <text x="90" y="58" class="semi" font-size="21" fill="${C.ink}">${LOGIN}</text>
-<text x="946" y="58" class="serif" font-size="19" fill="${C.redStrong}" text-anchor="end">Forgenza · Lyon</text>
+<text x="946" y="58" class="serif" font-size="19" fill="${C.redStrong}" text-anchor="end">Atelier à Lyon</text>
 <line x1="40" y1="86" x2="946" y2="86" stroke="${C.hairline}" stroke-width="1.5"/>
-<text x="40" y="168" class="display" font-size="66" letter-spacing="-2" fill="${C.ink}">${L1}</text>
-<text x="40" y="244" class="display" font-size="66" letter-spacing="-2" fill="${C.ink}">${L2}</text>
-<rect x="30" y="272" width="${r1(hiW + 20)}" height="58" rx="6" fill="${C.yellow}" transform="rotate(-1.2 ${r1(40 + hiW / 2)} 301)"/>
-<text x="40" y="320" class="display" font-size="66" letter-spacing="-2" fill="${C.ink}">${HI}</text>
-<text x="40" y="394" class="body" font-size="20" fill="${C.ink70}">Loris, architecte logiciel &amp; développeur full-stack, fondateur de Forgenza</text>
-${sticker(821, 155, -4, "C# · .NET", C.paper)}
-${sticker(831, 233, 3, "Symfony · PHP", C.red)}
-${sticker(817, 311, -2, "Angular · Vue 3", C.paper)}`;
-  return svg(1000, 452, "Loris. De l’idée au produit en ligne. Architecte logiciel et développeur full-stack, fondateur de Forgenza.", body);
+<text x="40" y="186" class="display" font-size="${SZ}" letter-spacing="${TR}" fill="${C.ink}">${L1}</text>
+<rect x="30" y="215" width="${r1(hiW + 20)}" height="69" rx="6" fill="${C.yellow}" transform="rotate(-1.2 ${r1(40 + hiW / 2)} 249.5)"/>
+<text x="40" y="272" class="display" font-size="${SZ}" letter-spacing="${TR}" fill="${C.ink}">${HI}</text>
+<text x="40" y="352" class="body" font-size="20" fill="${C.ink70}">Loris, architecte logiciel &amp; développeur full-stack, fondateur de Forgenza</text>
+${sticker(821, 140, -4, "C# · .NET", C.paper)}
+${sticker(831, 210, 3, "Symfony · PHP", C.red)}
+${sticker(817, 280, -2, "Angular · Vue 3", C.paper)}`;
+  return svg(1000, H, "Loris. De l’idée au produit en ligne. Architecte logiciel et développeur full-stack, fondateur de Forgenza.", body);
 }
 
 // ---------------------------------------------------------------- contributions
