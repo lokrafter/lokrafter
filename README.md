@@ -19,6 +19,9 @@
 </p>
 <p>
   <a href="https://cesna.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/plaques/cesna-sombre.svg"><img src="assets/plaques/cesna-clair.svg" width="49%" alt="Cesna : La Terre, en direct. Regarder."></picture></a>
+  <a href="https://apaisoir.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/plaques/apaisoir-sombre.svg"><img src="assets/plaques/apaisoir-clair.svg" width="49%" alt="Apaisoir : Un lieu calme pour les moments difficiles. S’apaiser."></picture></a>
+</p>
+<p>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/plaques/bientot-sombre.svg"><img src="assets/plaques/bientot-clair.svg" width="49%" alt="Prochaine sortie : Une nouvelle plaque arrive ici."></picture>
 </p>
 <!-- PLAQUES:FIN -->

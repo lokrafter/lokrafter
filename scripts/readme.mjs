@@ -291,6 +291,11 @@ function plaque(p, shadow) {
       + `<g fill="none" stroke="${ink}" stroke-width="2.4"><ellipse cx="63" cy="67" rx="11" ry="27"/><line x1="36" y1="67" x2="90" y2="67"/><path d="M40 53h46M40 81h46"/></g>`
       + `<circle cx="86" cy="45" r="7" fill="${off ? C.surface2 : C.yellow}" stroke="${ink}" stroke-width="2.4"/>`;
   }
+  else if (p.icone === "ondes") {
+    // une goutte et ses ronds dans l'eau, vus en perspective : le trait s'affine en s'éloignant
+    icon = `<g fill="none" stroke="${ink}"><ellipse cx="64" cy="80" rx="12" ry="4.5" stroke-width="3.2"/><ellipse cx="64" cy="80" rx="24" ry="9" stroke-width="2.4"/><ellipse cx="64" cy="80" rx="36" ry="13.5" stroke-width="1.6"/></g>`
+      + `<path d="M64 38c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="${off ? C.surface2 : C.yellow}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  }
   else icon = `<text x="64" y="85" class="title" font-size="46" text-anchor="middle" fill="${ink}">${esc((p.icone || "?").slice(0, 2))}</text>`;
   let cta = "";
   if (!off && p.cta) {
