@@ -29,7 +29,7 @@
 <br>
 
 <!-- PARTITION:DEBUT · redessinée chaque nuit par .github/workflows/readme.yml -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/partition-sombre.svg"><img src="assets/partition-clair.svg" width="100%" alt="Partition des contributions de lokrafter sur 12 mois. 11 006 contributions depuis mars 2024, plus longue série de 181 jours."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/partition-sombre.svg"><img src="assets/partition-clair.svg" width="100%" alt="Partition des contributions de lokrafter sur 12 mois. 11 015 contributions depuis mars 2024, plus longue série de 181 jours."></picture>
 <!-- PARTITION:FIN -->
 
 <br>
